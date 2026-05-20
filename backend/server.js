@@ -59,7 +59,7 @@ mongoose.connect(MONGODB_URI)
   .then(() => {
     console.log('MongoDB Connected Successfully.');
     
-    app.listen(PORT, () => {
+    app.listen(PORT, '0.0.0.0', () => {
       console.log(`Server running on port ${PORT}`);
       console.log(`Access the backend at http://localhost:${PORT}`);
     });
@@ -68,12 +68,11 @@ mongoose.connect(MONGODB_URI)
     console.error('MongoDB Connection Failure.');
     console.error('Details:', err.message);
     console.log('--- ACTION REQUIRED ---');
-    console.log('Make sure MongoDB is running locally on mongodb://127.0.0.1:27017/flowboard');
-    console.log('Or set the MONGODB_URI environment variable in a .env file.');
+    console.log('Make sure MONGODB_URI is set correctly in your environment variables.');
     console.log('-----------------------');
     
-    // We start the server anyway so that it doesn't crash deployment, but endpoints will report errors.
-    app.listen(PORT, () => {
+    // Start the server anyway so Railway health checks pass
+    app.listen(PORT, '0.0.0.0', () => {
       console.log(`Server starting on port ${PORT} (Database Offline Mode)`);
     });
   });
